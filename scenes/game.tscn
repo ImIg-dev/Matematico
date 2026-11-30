@@ -458,6 +458,17 @@ font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 outline_size = 4
 outline_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_kvpfn"]
+font = ExtResource("2_lbhrr")
+font_size = 41
+shadow_size = 0
+shadow_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dy67c"]
+font = ExtResource("4_p57ef")
+font_size = 24
+
 [node name="Game" type="Control" unique_id=173701679]
 layout_mode = 3
 anchors_preset = 15
@@ -1544,11 +1555,13 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_u5sy4")
 text = "join the competition"
 
 [node name="HSeparator4" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=415760889]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
 
 [node name="Results" type="MarginContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=278394609]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -1889,6 +1902,7 @@ label_settings = SubResource("LabelSettings_u5sy4")
 horizontal_alignment = 1
 
 [node name="HSeparator3" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2008989881]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 14
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kvpfn")
@@ -1991,25 +2005,43 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=1650628647]
-custom_minimum_size = Vector2(0, 261)
-layout_mode = 2
-
-[node name="results" type="RichTextLabel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/VBoxContainer" unique_id=1999727567]
-custom_maximum_size = Vector2(-1, 300)
+[node name="results" type="RichTextLabel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=1999727567]
+custom_maximum_size = Vector2(-1, 261)
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 theme_override_constants/line_separation = 2
-theme_override_fonts/normal_font = ExtResource("2_u5sy4")
+theme_override_fonts/normal_font = ExtResource("2_lbhrr")
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
+text = "1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+"
 fit_content = true
 horizontal_alignment = 1
 selection_enabled = true
 
-[node name="refresh" type="Button" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=944411080]
+[node name="MarginContainer" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=708586033]
+layout_mode = 2
+theme_override_constants/margin_right = 40
+
+[node name="refresh" type="Button" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/MarginContainer" unique_id=944411080]
 layout_mode = 2
 flat = true
 
@@ -2066,7 +2098,46 @@ position = Vector2(932, 0)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_iywne")
 
-[node name="Timer2" type="Timer" parent="." unique_id=1569218212]
+[node name="ReceiverClient" type="Timer" parent="." unique_id=1569218212]
+
+[node name="Disqualifier" type="ColorRect" parent="." unique_id=437760121]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.84, 0.28559998, 0.28559998, 0.3137255)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Disqualifier" unique_id=780703660]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -55.0
+offset_right = 210.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Disqualifier/VBoxContainer" unique_id=970962234]
+layout_mode = 2
+text = "YOU'RE DISQUALIFIED"
+label_settings = SubResource("LabelSettings_kvpfn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Disqualifier/VBoxContainer" unique_id=1868715465]
+layout_mode = 2
+text = "you didn't play a number in time"
+label_settings = SubResource("LabelSettings_dy67c")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="button_up" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/OngoingRuns/Run1" to="." method="_on_run_1_button_up"]
@@ -2089,6 +2160,6 @@ texture = ExtResource("5_iywne")
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="button_up" from="FinalScore/CenterContainer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
 [connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next" to="." method="_on_next_button_up"]
-[connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/refresh" to="." method="_on_refresh_button_up"]
+[connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/MarginContainer/refresh" to="." method="_on_refresh_button_up"]
 [connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/BackToMenuHost" to="." method="_on_back_to_menu_host_button_up"]
-[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="timeout" from="ReceiverClient" to="." method="_on_client_receiver_timeout"]

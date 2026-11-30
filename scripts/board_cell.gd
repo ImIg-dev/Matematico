@@ -12,6 +12,8 @@ func _process(_delta: float) -> void:
 func _on_self_button_up() -> void:
 	if not label.text == "":
 		return
+	if get_parent().get_parent().get_parent().get_parent().get_parent().competition == true and (get_parent().get_parent().get_parent().get_parent().get_parent().input_number == "0" or get_parent().get_parent().get_parent().get_parent().get_parent().input_number == "X"):
+		return
 	disabled = 1
 	get_parent().get_parent().get_parent().get_parent().get_parent().cell_pressed(board_position)
 func write_number(second : bool) -> void:
