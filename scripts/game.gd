@@ -15,9 +15,10 @@ var no_of_number_sets := 4 #THIS SHOULD BE 4!
 @onready var final_score: ColorRect = $FinalScore
 @onready var personal_best: Label = $FinalScore/CenterContainer/VBoxContainer/MarginContainer2/MarginContainer/Label2
 @onready var previous_runs: ColorRect = $SeedSelection/PreviousRuns
-@onready var global_run_list: RichTextLabel = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/RichTextLabel2
-@onready var personal_run_list: RichTextLabel = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/RichTextLabel
-@onready var search_by_seed: LineEdit = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/SearchBySeed
+@onready var global_run_list: RichTextLabel = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/RichTextLabel2
+@onready var search_by_seed: LineEdit = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/SearchBySeed
+@onready var search_by_player: LineEdit = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/SearchByPlayer
+@onready var search_by_comp: LineEdit = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/SearchByComp
 @onready var ongoing_runs: MarginContainer = $SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/OngoingRuns
 @onready var receiver_timer: Timer = $ReceiverClient
 var round_no : int = 0
@@ -104,12 +105,6 @@ func _process(_delta: float) -> void:
 		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/NewRun/warning.visible = 1
 	else:
 		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/NewRun/warning.visible = 0
-	if not Saves.timed_moves:
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel.visible = 1
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel2.visible = 0
-	else:
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel.visible = 0
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel2.visible = 1
 	seed_display.text = "seed: %s" % custom_seed
 	if round_no == 1:
 		mode.text = "I: MAXIMUM"
@@ -130,41 +125,31 @@ func _process(_delta: float) -> void:
 			$MarginContainer/VBoxContainer/HUD/HBoxContainer/CurrentNumber.text = str(input_number)
 		$MarginContainer/VBoxContainer/HUD/HBoxContainer/RoundTurn.text = "%s\n%s/%s" % [round_greek, turn, board_size*board_size]
 		if round_no == 1:
-			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "%s+%s" % [points, board_points]
+			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "I +%s" % [board_points]
 		elif round_no == 2:
-			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "%s-2*%s" % [points, board_points]
+			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "<- %s\nII -2*%s" % [points, board_points]
 		elif round_no == 3:
-			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "%s+%s-2*%s" % [points, board_points, second_board_points]
+			$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = "<- %s\na +%s\nb -2*%s" % [points, board_points, second_board_points]
 	if turn == board_size*board_size+1:
 		turn += 1
 		round_over()
 	if Input.is_anything_pressed() and waiting:
 		new_round()
 	if previous_runs.visible:
-		personal_run_list.text = ""
-		personal_run_list.visible = 1; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label.visible = 1
-		global_run_list.visible = 1; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label2.visible = 1
 		global_run_list.text = ""
-		if search_by_seed.text != "":
-			global_run_list.visible = 1; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label2.visible = 1
-			for i in leaderboard.entries:
-				if i.get_prop("run_seed", "") == search_by_seed.text:
-					var player_name = i.player_alias.display_name if i.player_alias.service == "username" else "Unknown"
-					global_run_list.text += "[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s | %s | %s[/font]\n" % [player_name, int(i.get_prop("run_seed", "")), int(i.score)]
-			for i in Saves.seeds.size():
-				if Saves.seeds[i] == int(search_by_seed.text):
-					personal_run_list.text = "[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s[/font]|%s|%s|%s|%s|[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s[/font]\n" % [Saves.seeds[i], Saves.points_I[i], -2*Saves.points_II[i], Saves.points_IIIa[i], -2*Saves.points_IIIb[i], Saves.points[i]] + personal_run_list.text
-			if global_run_list.text == "": global_run_list.visible = 0; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label2.visible = 0
-			if personal_run_list.text == "": personal_run_list.text = "[font_size=25]No records of you playing with this seed.[/font_size]"
-		else:
-			for i in leaderboard.entries:
+		for i in leaderboard.entries:
+			var approved : bool = true
+			if search_by_seed.text != "" and i.get_prop("run_seed", "") != search_by_seed.text:
+				approved = false
+			if search_by_player.text != "" and i.player_alias.display_name != search_by_player.text:
+				approved = false
+			if search_by_comp.text != "" and i.get_prop("run_comp_code", "") != search_by_comp.text:
+				approved = false
+			if approved:
 				var player_name = i.player_alias.display_name if i.player_alias.service == "username" else "Unknown"
 				global_run_list.text += "[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s | %s | %s[/font]\n" % [player_name, int(i.get_prop("run_seed", "")), int(i.score)]
-			if global_run_list.text == "": global_run_list.visible = 0; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label2.visible = 0
-			for i in Saves.seeds.size():
-				personal_run_list.text = "[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s[/font]|%s|%s|%s|%s|[font=res://assets/fonts/Anonymous_Pro_B.ttf]%s[/font]\n" % [Saves.seeds[i], Saves.points_I[i], -2*Saves.points_II[i], Saves.points_IIIa[i], -2*Saves.points_IIIb[i], Saves.points[i]] + personal_run_list.text
-		if personal_run_list.text == "":
-			personal_run_list.visible = 0; $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/Label.visible = 0
+		if global_run_list.text == "": 
+			global_run_list.text = "NO RUNS FOUND!"
 	if not old_second_board and second_board_opened:
 		$MarginContainer/VBoxContainer/Board.visible = 0
 		$MarginContainer/VBoxContainer/Board2.visible = 1
@@ -202,8 +187,6 @@ func generate_numbers() -> void:
 		start_round()
 
 func start_round() -> void:
-	if Saves.timed_moves:
-		timer.start(15)
 	board_points = 0
 	if not competition:
 		turn = 1
@@ -383,27 +366,25 @@ func round_over() -> void:
 		final_score.visible = 1
 		$FinalScore/CenterContainer/VBoxContainer/MarginContainer/VBoxContainer/Label.text = str(points)
 		$FinalScore/CenterContainer/VBoxContainer/MarginContainer/VBoxContainer/RichTextLabel.text = "seed: %s" % custom_seed
-		if Saves.best_scores.keys().has(custom_seed):
-			if Saves.best_scores[custom_seed] > points:
-				personal_best.text = "Your personal best on this seed is: %s" % Saves.best_scores[custom_seed]
-			else:
-				Saves.best_scores[custom_seed] = points
-				personal_best.text = "This is your personal best on this seed!"
-		else:
-			Saves.best_scores[custom_seed] = points
-			personal_best.text = "This is your personal best on this seed!"
-		Saves.seeds.append(custom_seed)
-		Saves.points.append(points)
-		Saves.points_I.append(pointsI)
-		Saves.points_II.append(pointsII)
-		Saves.points_IIIa.append(pointsIIIa)
-		Saves.points_IIIb.append(pointsIIIb)
-		Saves.ongoing_runs = []
-		Saves.save_data()
 		if Saves.username == "":
 			await Talo.players.identify("unknown", Talo.players.generate_identifier())
 		else:
 			await Talo.players.identify("username", Saves.username)
+		var id = Talo.current_player.id
+		var options = Talo.leaderboards.GetEntriesOptions.new()
+		options.prop_key = "run_seed"
+		options.prop_value = str(custom_seed)
+		options.player_id = id
+		leaderboard = await Talo.leaderboards.get_entries("main", options)
+		if not leaderboard.entries.is_empty():
+			if leaderboard.entries[0].score > points:
+				personal_best.text = "Your personal best on this seed is: %s" % int(leaderboard.entries[0].score)
+			else:
+				personal_best.text = "This is your personal best on this seed!"
+		else:
+			personal_best.text = "This is your personal best on this seed!"
+		Saves.ongoing_runs = []
+		Saves.save_data()
 		Talo.leaderboards.add_entry("main", points, {run_seed = custom_seed, run_comp_code = str(comp_code), technical = false, name = Saves.username})
 	$MarginContainer/VBoxContainer/HUD/HBoxContainer/CurrentNumber.text = str(points)
 	if round_no == 2:
@@ -413,9 +394,9 @@ func round_over() -> void:
 	$MarginContainer/VBoxContainer/HUD/HBoxContainer/RoundTurn.text = str(round_greek)
 
 func new_round() -> void:
+	waiting = 0
 	if not competition:
 		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting]
-	waiting = 0
 	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(tween_rect, "color:a", 1, 1)
@@ -471,16 +452,6 @@ func _on_random_pressed() -> void:
 	await tween_2.finished
 	tween_rect.visible = 0
 
-func _on_timed_moves_button_up() -> void:
-	if Saves.timed_moves:
-		Saves.timed_moves = 0
-		$SeedSelection/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel.visible = 1
-		$SeedSelection/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel2.visible = 0
-	else:
-		Saves.timed_moves = 1
-		$SeedSelection/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel.visible = 0
-		$SeedSelection/MarginContainer/VBoxContainer/TimedMoves/HBoxContainer/Panel2.visible = 1
-	Saves.save_data()
 
 func _on_timer_timeout() -> void:
 	timer.stop()
@@ -572,8 +543,6 @@ func cell_pressed(board_position : int) -> void:
 			input_number = "X"
 		count_points_second()
 		second_board_opened = 0
-	if Saves.timed_moves:
-		timer.start(15)
 	if not competition:
 		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting]
 	Saves.save_data()
@@ -778,6 +747,7 @@ func _on_back_to_menu_host_button_up() -> void:
 	host_code = "0"
 	$Host.visible = 0
 	seed_selection.visible = 1
+	get_tree().reload_current_scene()
 
 func refresh_leaderboard() -> void:
 	if not finished:
@@ -814,25 +784,29 @@ func _on_client_receiver_timeout() -> void:
 	receiver_timer.stop()
 	var options = Talo.leaderboards.GetEntriesOptions.new()
 	options.alias_id = str(host)
-	options.prop_key = "hosting"
-	options.prop_value = "true"
+	options.prop_key = "competition"
+	options.prop_value = str(comp_code)
 	input = await Talo.leaderboards.get_entries("competition", options)
 	if input == null:
-		seed_selection.visible = 1
+		print("WARN: no host found")
+		receiver_timer.start(0.6)
 		return
 	var index : int = 0
+	prints(input.entries[0], input.entries.size(), input.entries[0].score, input.entries[0].get_prop("number", ""))
+	if input.entries[index].get_prop("hosting", "") == "false":
+		print("WARN: what was thought to be the host isn't hosting...")
+		receiver_timer.start(0.6)
+		return
 	if input.entries.size() > 1:
-		var highest_entry : int = 0
-		for entry in input.entries.size():
-			if int(input.entries[entry].score) > highest_entry: highest_entry = int(input.entries[entry].score); index = entry
-	print(input.entries[index].score)
+		print("WARN: found multiple possible hosts...")
+		receiver_timer.start(0.6)
+		return
 	if turn != int(input.entries[index].score)%27:
 		if int(input.entries[index].score)%27 <= 1:
 			overturned = false
 			turn = int(input.entries[index].score)%27
 		if turn < 27 and not overturned:
 			turn = int(input.entries[index].score)%27
-			prints(input_number, input_number != "X")
 			if not (input_number == "0" or input_number == "X" or input_number == ""):
 				disqualify()
 		else:
@@ -848,4 +822,3 @@ func _on_client_receiver_timeout() -> void:
 	
 func disqualify() -> void:
 	$Disqualifier.visible = 1
-	

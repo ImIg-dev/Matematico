@@ -1,12 +1,5 @@
 extends Node
 @export var best_scores : Dictionary
-@export var points : Array[int]
-@export var points_I : Array[int]
-@export var points_II : Array[int]
-@export var points_IIIa : Array[int]
-@export var points_IIIb : Array[int]
-@export var seeds : Array[int]
-@export var timed_moves : bool
 @export var ongoing_runs : Array
 @export var username : String
 const SAVE_FOLDER : String = "user://"
@@ -41,14 +34,7 @@ func load_data() -> void:
 	if not FileAccess.file_exists(get_save_file_path()):
 		print("WARN: a save-file does not exist, creating a new one...")
 		best_scores = {}
-		points = []
-		points_I = []
-		points_II = []
-		points_IIIa = []
-		points_IIIb = []
-		timed_moves = 0
 		ongoing_runs = []
-		seeds = []
 		username = ""
 		save_data()
 		return
