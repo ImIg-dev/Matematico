@@ -52,7 +52,6 @@ var finished : bool = 0
 var input_number : String = ""
 var turned : bool = false
 var overturned : bool = false
-var joinable_buttons : Array = [[], [], []]
 
 func _ready() -> void:
 	$Disqualifier.visible = 0
@@ -78,8 +77,6 @@ func _ready() -> void:
 	tween_rect.visible = 0
 	
 func _process(_delta: float) -> void:
-	if $SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button2/username.visible and Saves.username != "":
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button2/username.visible = 0
 	if Saves.ongoing_runs != [] and seed_selection.visible:
 		var rounds_greek_temporary : String = "I"
 		match Saves.ongoing_runs[11]:
@@ -558,39 +555,20 @@ func _on_new_run_button_up() -> void:
 
 
 func _on_button_competition_button_up() -> void:
-	if Saves.username == "":
-		$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button2/username.visible = 1
-		return
-	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer.visible = 0
-	var options = Talo.leaderboards.GetEntriesOptions.new()
-	options.prop_key = "hosting"
-	options.prop_value = "true"
-	var open_competitions = await Talo.leaderboards.get_entries("competition", options)
-	for score in open_competitions.entries:
-		if score.score == 0:
-			if joinable_buttons[0].is_empty():
-				joinable_buttons[0] = [score.get_prop("name", ""), str(score.get_prop("competition", ""))]
-			elif joinable_buttons[1].is_empty():
-				joinable_buttons[1] = [score.get_prop("name", ""), str(score.get_prop("competition", ""))]
-			elif joinable_buttons[2].is_empty():
-				joinable_buttons[2] = [score.get_prop("name", ""), str(score.get_prop("competition", ""))]
-	if not joinable_buttons[0].is_empty():
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join1.text = "%s | %s" % [joinable_buttons[0][0], joinable_buttons[0][1]]
-	if not joinable_buttons[1].is_empty():
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator5.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator5.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join2.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join2.text = "%s | %s" % [joinable_buttons[1][0], joinable_buttons[1][1]]
-	if not joinable_buttons[2].is_empty():
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator6.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator6.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join3.visible = 1
-		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join3.text = "%s | %s" % [joinable_buttons[2][0], joinable_buttons[2][1]]
 	$SeedSelection/Competition.visible = 1
+	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = ""
 
-func _on_join(competition_code : String) -> void:
+func _on_comp_input_field_text_changed(new_text: String) -> void:
+	if not new_text.is_valid_int() and not new_text == "":
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField.text = comp_old_text
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = "THE CODE CONSISTS OF NUMBERS ONLY!"
+	else:
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = ""
+		comp_old_text = new_text
+
+func _on_join_button_up() -> void:
 	if Saves.username == "":
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = "SET YOUR USERNAME FIRST"
 		return
 	Talo.players.identify("client_tool", Talo.players.generate_identifier())
 	var options = Talo.leaderboards.GetEntriesOptions.new()
@@ -598,8 +576,10 @@ func _on_join(competition_code : String) -> void:
 	options.prop_value = "true"
 	leaderboard = await Talo.leaderboards.get_entries("competition", options)
 	var joinable : bool = true
+	var exists : bool = false
 	for score in leaderboard.entries:
-		if score.get_prop("competition", "") == competition_code:
+		if score.get_prop("competition", "") == str($SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField.text):
+			exists = true
 			if score.score != 0:
 				joinable = false
 			elif joinable:
@@ -607,6 +587,12 @@ func _on_join(competition_code : String) -> void:
 				comp_code = str(score.get_prop("competition", ""))
 				host = score.player_alias.id
 			break
+	if not exists:
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = "No competition uses this code"
+		return
+	if not joinable:
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = "You can't join this competition"
+		return
 	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(tween_rect, "color:a", 1, 1)
@@ -836,19 +822,3 @@ func _on_client_receiver_timeout() -> void:
 	
 func disqualify() -> void:
 	$Disqualifier.visible = 1
-
-func _on_join_1_button_up() -> void:
-	if not joinable_buttons[0].is_empty():
-		_on_join(joinable_buttons[0][1])
-
-func _on_join_2_button_up() -> void:
-	if not joinable_buttons[1].is_empty():
-		_on_join(joinable_buttons[1][1])
-
-func _on_join_3_button_up() -> void:
-	if not joinable_buttons[2].is_empty():
-		_on_join(joinable_buttons[2][1])
-
-
-func _on_comp_input_field_text_changed(new_text: String) -> void:
-	pass # Replace with function body.
