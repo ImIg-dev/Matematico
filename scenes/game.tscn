@@ -194,7 +194,7 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtaks"]
 font = ExtResource("3_iywne")
-font_size = 36
+font_size = 40
 font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 outline_size = 4
 outline_color = Color(0.54509807, 0.627451, 0.6431373, 1)
@@ -452,6 +452,24 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgl2t"]
+bg_color = Color(0.029503005, 0.11232388, 0.14093566, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qouja"]
+bg_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_e0em5"]
+font = ExtResource("2_u5sy4")
+font_size = 60
+
 [sub_resource type="LabelSettings" id="LabelSettings_suyxu"]
 font = ExtResource("3_iywne")
 font_size = 29
@@ -692,7 +710,6 @@ label_settings = SubResource("LabelSettings_p57ef")
 [node name="Timer" type="Timer" parent="." unique_id=931068981]
 
 [node name="SeedSelection" type="ColorRect" parent="." unique_id=476020334]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -921,7 +938,7 @@ offset_right = 237.5
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "COMPETITION MODE (WIP)"
+text = "COMPETITION"
 label_settings = SubResource("LabelSettings_vtaks")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -1799,7 +1816,6 @@ grow_vertical = 2
 color = Color(0.03137255, 0.11372549, 0.14117648, 1)
 
 [node name="Host" type="ColorRect" parent="." unique_id=2135445023]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -1932,7 +1948,39 @@ layout_mode = 2
 theme_override_constants/separation = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
 
+[node name="Timer" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1923107905]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Panel" type="Panel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=1219899279]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
+
+[node name="ProgressBar" type="ProgressBar" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=1679945704]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_sgl2t")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qouja")
+max_value = 15.0
+step = 1.0
+fill_mode = 1
+show_percentage = false
+
+[node name="Label" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=390970873]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "15"
+label_settings = SubResource("LabelSettings_e0em5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HostTimer" type="Timer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=557926450]
+
 [node name="Results" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=851973949]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
@@ -2133,6 +2181,7 @@ vertical_alignment = 1
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="button_up" from="FinalScore/CenterContainer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
 [connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next" to="." method="_on_next_button_up"]
+[connection signal="timeout" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/HostTimer" to="." method="_on_host_timer_timeout"]
 [connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/MarginContainer/refresh" to="." method="_on_refresh_button_up"]
 [connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/BackToMenuHost" to="." method="_on_back_to_menu_host_button_up"]
 [connection signal="timeout" from="ReceiverClient" to="." method="_on_client_receiver_timeout"]

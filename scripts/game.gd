@@ -21,6 +21,8 @@ var no_of_number_sets := 4 #THIS SHOULD BE 4!
 @onready var search_by_comp: LineEdit = $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/SearchByComp
 @onready var ongoing_runs: MarginContainer = $SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/OngoingRuns
 @onready var receiver_timer: Timer = $ReceiverClient
+@onready var host_timer: Timer = $Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/HostTimer
+@onready var host_bar: ProgressBar = $Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/ProgressBar
 var round_no : int = 0
 var turn : int = 0
 var round_greek : String = "I"
@@ -553,7 +555,6 @@ func _on_new_run_button_up() -> void:
 		return
 	$SeedSelection/NewRunSeed.visible = 1
 
-
 func _on_button_competition_button_up() -> void:
 	$SeedSelection/Competition.visible = 1
 	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField/Label.text = ""
@@ -614,6 +615,7 @@ func _on_join_button_up() -> void:
 	tween_rect.visible = 0
 
 func _on_host_button_up() -> void:
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer.visible = 0
 	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(tween_rect, "color:a", 1, 1)
@@ -689,6 +691,7 @@ func _on_host_button_up() -> void:
 	tween_rect.visible = 0
 
 func _on_next_button_up() -> void:
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer.visible = 1
 	ami_joinable = 0
 	if turn > 26:
 		if round_no == 3:
@@ -710,6 +713,7 @@ func _on_next_button_up() -> void:
 		turn += 1
 		$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/number.text = "X"
 		$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/turn.text = ""
+		$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer.visible = 0
 		if not round_no >= 3:
 			$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.text = "start next round"
 		else:
@@ -729,6 +733,15 @@ func _on_next_button_up() -> void:
 		$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.text = "end round"
 	var number : int = number_sequence[turn-2]
 	await Talo.leaderboards.add_entry("competition", turn+((round_no-1)*27), {seed = custom_seed, competition = host_code, number = number, hosting = true})
+	host_timer.start()
+	if round_no != 3:
+		host_bar.max_value = 15
+		host_bar.value = 15
+		$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/Label.text = "15"
+	else:
+		host_bar.max_value = 30
+		host_bar.value = 30
+		$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/Label.text = "30"
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/number.text = str(number)
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/round.text = round_greek
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer/turn.text = str(turn)
@@ -789,17 +802,17 @@ func _on_client_receiver_timeout() -> void:
 	input = await Talo.leaderboards.get_entries("competition", options)
 	if input == null:
 		print("WARN: no host found")
-		receiver_timer.start(0.6)
+		receiver_timer.start(0.4)
 		return
 	var index : int = 0
 	prints(input.entries[0], input.entries.size(), input.entries[0].score, input.entries[0].get_prop("number", ""))
 	if input.entries[index].get_prop("hosting", "") == "false":
 		print("WARN: what was thought to be the host isn't hosting...")
-		receiver_timer.start(0.6)
+		receiver_timer.start(0.4)
 		return
 	if input.entries.size() > 1:
 		print("WARN: found multiple possible hosts...")
-		receiver_timer.start(0.6)
+		receiver_timer.start(0.4)
 		return
 	if turn != int(input.entries[index].score)%27:
 		if int(input.entries[index].score)%27 <= 1:
@@ -818,7 +831,13 @@ func _on_client_receiver_timeout() -> void:
 		turned = 1
 	elif turn >= 2:
 		turned = 0
-	receiver_timer.start(0.6)
+	receiver_timer.start(0.4)
 	
 func disqualify() -> void:
 	$Disqualifier.visible = 1
+
+
+func _on_host_timer_timeout() -> void:
+	if host_bar.value > 0:
+		host_bar.value -= 1
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/Label.text = str(int($Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/Label.text)-1)
