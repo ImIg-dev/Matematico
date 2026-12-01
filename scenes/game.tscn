@@ -194,10 +194,15 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_vtaks"]
 font = ExtResource("3_iywne")
-font_size = 36
+font_size = 40
 font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 outline_size = 4
 outline_color = Color(0.54509807, 0.627451, 0.6431373, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_trtic"]
+font = ExtResource("2_lbhrr")
+font_size = 30
+font_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_puekp"]
 
@@ -237,7 +242,6 @@ expand_margin_bottom = 2.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbhrr"]
 font = ExtResource("2_lbhrr")
-font_size = 20
 font_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_0tnpc"]
@@ -395,6 +399,65 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgl2t"]
+bg_color = Color(0.029503005, 0.11232388, 0.14093566, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qouja"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wljb1"]
+bg_color = Color(0.06552558, 0.18891558, 0.22710772, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2yb1"]
+bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js0lu"]
+bg_color = Color(0.06552558, 0.18891558, 0.22710772, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puekp"]
 bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
@@ -692,7 +755,6 @@ label_settings = SubResource("LabelSettings_p57ef")
 [node name="Timer" type="Timer" parent="." unique_id=931068981]
 
 [node name="SeedSelection" type="ColorRect" parent="." unique_id=476020334]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -921,8 +983,23 @@ offset_right = 237.5
 offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "COMPETITION MODE (WIP)"
+text = "COMPETITION"
 label_settings = SubResource("LabelSettings_vtaks")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="username" type="Label" parent="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button2" unique_id=1461842892]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -41.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "set your username first!"
+label_settings = SubResource("LabelSettings_trtic")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1452,7 +1529,6 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_iywne")
 
 [node name="Competition" type="ColorRect" parent="SeedSelection" unique_id=766441692]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -1524,14 +1600,14 @@ theme_override_constants/separation = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
 
 [node name="CompInputField" type="LineEdit" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=877389571]
-custom_minimum_size = Vector2(0, 90)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 theme_override_colors/font_placeholder_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 theme_override_fonts/font = ExtResource("2_lbhrr")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_1kice")
-theme_override_styles/focus = SubResource("StyleBoxFlat_vtaks")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_sgl2t")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qouja")
 placeholder_text = "00000000"
 alignment = 1
 max_length = 8
@@ -1541,28 +1617,54 @@ select_all_on_focus = true
 virtual_keyboard_type = 2
 caret_blink = true
 
-[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField" unique_id=1482697035]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-label_settings = SubResource("LabelSettings_lbhrr")
-horizontal_alignment = 1
-
-[node name="join" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1092223337]
-custom_minimum_size = Vector2(0, 50)
+[node name="HSeparator4" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=836433971]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_lbhrr")
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxFlat_0tnpc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kvpfn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dinhu")
-theme_override_styles/focus = SubResource("StyleBoxFlat_u5sy4")
-text = "join the competition"
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="Join1" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2077935043]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u5sy4")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_wljb1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v2yb1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_js0lu")
+text = "ImIgImIggg | 00155566"
+
+[node name="HSeparator5" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=967761215]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="Join2" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=2010614406]
+visible = false
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u5sy4")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_wljb1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v2yb1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_js0lu")
+text = "ImIgImIggg | 00155566"
+
+[node name="HSeparator6" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1214728857]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="Join3" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1177975264]
+visible = false
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_u5sy4")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_wljb1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v2yb1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_js0lu")
+text = "ImIgImIggg | 00155566"
 
 [node name="HSeparator4" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=415760889]
 layout_mode = 2
@@ -2128,7 +2230,9 @@ vertical_alignment = 1
 [connection signal="button_up" from="SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves" to="." method="_on_timed_moves_button_up"]
 [connection signal="button_up" from="SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="text_changed" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField" to="." method="_on_comp_input_field_text_changed"]
-[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/join" to="." method="_on_join_button_up"]
+[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join1" to="." method="_on_join_1_button_up"]
+[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join2" to="." method="_on_join_2_button_up"]
+[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Join3" to="." method="_on_join_3_button_up"]
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/Host" to="." method="_on_host_button_up"]
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="button_up" from="FinalScore/CenterContainer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
