@@ -399,10 +399,10 @@ func new_round() -> void:
 	waiting = 0
 	if not competition:
 		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting]
-	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
-	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
-	tween.tween_property(tween_rect, "color:a", 1, 1)
-	await tween.finished
+		tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+		var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
+		tween.tween_property(tween_rect, "color:a", 1, 1)
+		await tween.finished
 	generate_numbers()
 	tween_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tween_rect.color.a = 1
@@ -620,10 +620,12 @@ func _on_host_button_up() -> void:
 	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(tween_rect, "color:a", 1, 1)
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.disabled = 0
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator3.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator4.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/code.visible = 1
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results/results.text = ""
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.visible = 1
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator3.visible = 1
-	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_minimum_size.y = 261.0
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_minimum_size.y = 279.0
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_maximum_size.y = 279.0
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/code.visible = 1
 	await Talo.players.identify("host_tool", Talo.players.generate_identifier())
 	host_code = "0"
@@ -699,7 +701,10 @@ func _on_next_button_up() -> void:
 			$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.disabled = 0
 			finished = 1
 			$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.visible = 1
-			$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_minimum_size.y = 631.0
+			$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_minimum_size.y = 547.0
+			$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_maximum_size.y = 547.0
+			$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer.visible = 1; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator3.visible = 0; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel.visible = 0; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator4.visible = 0; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.visible = 0; $Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/code.visible = 1
+			$Host/ScrollContainer/MarginContainer/VBoxContainer/Timer.visible = 0
 			refresh_leaderboard()
 			return
 		generate_numbers()
@@ -707,6 +712,7 @@ func _on_next_button_up() -> void:
 		round_no += 1
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HSeparator3.visible = 0
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_minimum_size.y = 321.0
+	$Host/ScrollContainer/MarginContainer/VBoxContainer/Results.custom_maximum_size.y = 321.0
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/code.visible = 0
 	$Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next.disabled = 1
 	if turn == 25:
@@ -835,7 +841,6 @@ func _on_client_receiver_timeout() -> void:
 	
 func disqualify() -> void:
 	$Disqualifier.visible = 1
-
 
 func _on_host_timer_timeout() -> void:
 	if host_bar.value > 0:
