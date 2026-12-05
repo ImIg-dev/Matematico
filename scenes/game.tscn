@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dtchh78o5ljjr" path="res://assets/fonts/Anonymous_Pro_I.ttf" id="3_iywne"]
 [ext_resource type="FontFile" uid="uid://3iave2bs7gvk" path="res://assets/fonts/Anonymous_Pro_BI.ttf" id="4_p57ef"]
 [ext_resource type="Texture2D" uid="uid://bcv8l5j76b7ow" path="res://assets/textures/imig-glow-logo.png" id="5_iywne"]
+[ext_resource type="Script" uid="uid://dnorjc65nl1hr" path="res://scenes/entry.gd" id="8_gee14"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca42v"]
 bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
@@ -24,6 +25,8 @@ font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 font = ExtResource("2_lbhrr")
 font_size = 43
 font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+shadow_size = 0
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1pjqo"]
 bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
@@ -54,6 +57,8 @@ font_size = 123
 font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 outline_size = 6
 outline_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+shadow_size = 0
+shadow_offset = Vector2(1, 7)
 
 [sub_resource type="LabelSettings" id="LabelSettings_p57ef"]
 font = ExtResource("2_lbhrr")
@@ -240,12 +245,174 @@ font = ExtResource("2_lbhrr")
 font_size = 20
 font_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnb83"]
+bg_color = Color(0.06755813, 0.18526232, 0.22428045, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js0lu"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2822c"]
+bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgl2t"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suyxu"]
+bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qouja"]
+bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [sub_resource type="LabelSettings" id="LabelSettings_0tnpc"]
 font = ExtResource("3_iywne")
 font_size = 45
 font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 outline_size = 4
 outline_color = Color(0.54509807, 0.627451, 0.6431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ff6u5"]
+bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_e0em5"]
+font = ExtResource("4_p57ef")
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_trtic"]
+font = ExtResource("2_u5sy4")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_ir15t"]
+font = ExtResource("2_lbhrr")
+font_size = 77
+shadow_size = 0
+shadow_color = Color(0.8392157, 0.28627452, 0.28627452, 1)
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dotpl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dy67c"]
+bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_ff6u5"]
+font = ExtResource("2_lbhrr")
+font_size = 45
+font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b7utp"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wljb1"]
+bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.28627452, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2yb1"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.28627452, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_dotpl"]
+font = ExtResource("2_lbhrr")
+font_size = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxtfn"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twgab"]
+bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.28627452, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02fa5"]
+bg_color = Color(0.03137255, 0.11372549, 0.14117648, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8392157, 0.28627452, 0.28627452, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0feh"]
 bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
@@ -304,8 +471,8 @@ font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 bg_color = Color(0.029503005, 0.11232388, 0.14093566, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtaks"]
 draw_center = false
@@ -316,8 +483,8 @@ border_width_bottom = 5
 border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
@@ -366,6 +533,38 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
+[sub_resource type="LabelSettings" id="LabelSettings_ntcvr"]
+font = ExtResource("2_lbhrr")
+font_size = 27
+font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2822c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3k6js"]
+font = ExtResource("2_u5sy4")
+font_size = 27
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntcvr"]
+bg_color = Color(0.6, 0.08399999, 0.08399999, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ui0aj"]
+bg_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0em5"]
+bg_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ntcvr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tmjlo"]
+font = ExtResource("4_p57ef")
+font_size = 86
+font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+outline_size = 3
+outline_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+shadow_size = 0
+shadow_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
+shadow_offset = Vector2(0, 5)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puekp"]
 bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
 border_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
@@ -399,53 +598,6 @@ corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnb83"]
-bg_color = Color(0.029503005, 0.11232388, 0.14093566, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="LabelSettings" id="LabelSettings_ff6u5"]
-font = ExtResource("2_lbhrr")
-font_size = 35
-
-[sub_resource type="LabelSettings" id="LabelSettings_sww3w"]
-font = ExtResource("4_p57ef")
-font_size = 167
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suyxu"]
-bg_color = Color(0.11764706, 0.2, 0.23137255, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgl2t"]
-bg_color = Color(0.029503005, 0.11232388, 0.14093566, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qouja"]
-bg_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="LabelSettings" id="LabelSettings_e0em5"]
-font = ExtResource("2_u5sy4")
-font_size = 60
-
-[sub_resource type="LabelSettings" id="LabelSettings_suyxu"]
-font = ExtResource("3_iywne")
-font_size = 29
-font_color = Color(0.54509807, 0.627451, 0.6431373, 1)
-outline_size = 4
-outline_color = Color(0.54509807, 0.627451, 0.6431373, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_kvpfn"]
 font = ExtResource("2_lbhrr")
@@ -631,13 +783,11 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1pjqo")
 
 [node name="TimeLeftBar" type="ProgressBar" parent="MarginContainer/VBoxContainer/HUD" unique_id=1812123215]
-visible = false
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_styles/background = SubResource("StyleBoxEmpty_u5sy4")
 theme_override_styles/fill = SubResource("StyleBoxFlat_rysoc")
-max_value = 15.0
-value = 5.0
+max_value = 10.0
 show_percentage = false
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HUD" unique_id=162623346]
@@ -876,7 +1026,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_pl11u")
 theme_override_styles/focus = SubResource("StyleBoxFlat_bhx41")
 placeholder_text = "Unknown"
 alignment = 1
-max_length = 10
+max_length = 16
 emoji_menu_enabled = false
 shortcut_keys_enabled = false
 select_all_on_focus = true
@@ -936,7 +1086,6 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_iywne")
 
 [node name="PreviousRuns" type="ColorRect" parent="SeedSelection" unique_id=542749466]
-visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -1033,6 +1182,17 @@ label_settings = SubResource("LabelSettings_lbhrr")
 horizontal_alignment = 1
 vertical_alignment = 2
 
+[node name="reload" type="Button" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1647901445]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_ssvqc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qnb83")
+theme_override_styles/hover = SubResource("StyleBoxFlat_js0lu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ssvqc")
+text = "reset all"
+
 [node name="HBoxContainer2" type="HBoxContainer" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=95898803]
 layout_mode = 2
 
@@ -1092,9 +1252,9 @@ theme_override_fonts/font = ExtResource("2_lbhrr")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_gee14")
 theme_override_styles/focus = SubResource("StyleBoxFlat_5newe")
-placeholder_text = "00000000"
+placeholder_text = "0000000"
 alignment = 1
-max_length = 8
+max_length = 7
 emoji_menu_enabled = false
 shortcut_keys_enabled = false
 select_all_on_focus = true
@@ -1120,14 +1280,15 @@ theme_override_constants/separation = 7
 theme_override_styles/separator = SubResource("StyleBoxEmpty_kvpfn")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=770459610]
+visible = false
 custom_maximum_size = Vector2(-1, 393)
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 theme_override_colors/default_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 theme_override_constants/line_separation = 2
-theme_override_fonts/normal_font = ExtResource("2_u5sy4")
-theme_override_font_sizes/normal_font_size = 34
+theme_override_fonts/normal_font = ExtResource("2_lbhrr")
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "g
 g
@@ -1146,6 +1307,28 @@ g
 g"
 fit_content = true
 selection_enabled = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1971665094]
+custom_minimum_size = Vector2(0, 393)
+custom_maximum_size = Vector2(-1, 393)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer" unique_id=110448520]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="entry" type="Button" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=485216588]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_2822c")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sgl2t")
+theme_override_styles/hover = SubResource("StyleBoxFlat_suyxu")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_qouja")
+text = "NO RUNS FOUND!"
+script = ExtResource("8_gee14")
 
 [node name="HSeparator2" type="HSeparator" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1379326851]
 layout_mode = 2
@@ -1197,6 +1380,571 @@ modulate = Color(0, 1.1560134, 1.4018731, 1)
 position = Vector2(932, 0)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("5_iywne")
+
+[node name="details" type="MarginContainer" parent="SeedSelection/PreviousRuns" unique_id=868799736]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Panel" type="Panel" parent="SeedSelection/PreviousRuns/details" unique_id=644734892]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ff6u5")
+
+[node name="MarginContainer" type="MarginContainer" parent="SeedSelection/PreviousRuns/details/Panel" unique_id=547148166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer" unique_id=1751344482]
+layout_mode = 2
+
+[node name="name" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=1212688777]
+layout_mode = 2
+text = "NAME: 1234567890123456"
+label_settings = SubResource("LabelSettings_e0em5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="seed" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=2142773543]
+layout_mode = 2
+text = "SEED: 12345, COMP: 1112345
+TIMED MOVES: exact"
+label_settings = SubResource("LabelSettings_trtic")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="points" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=307872294]
+layout_mode = 2
+text = "-50"
+label_settings = SubResource("LabelSettings_ir15t")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pointsRounds" type="RichTextLabel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=627782201]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_u5sy4")
+theme_override_font_sizes/normal_font_size = 35
+bbcode_enabled = true
+text = "| 50 | -50 | 50 | -50 |"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=252439968]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dotpl")
+
+[node name="GridContainer" type="GridContainer" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=1428533656]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 5
+
+[node name="Panel1" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1610144970]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel1" unique_id=1604347329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=148668418]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel2" unique_id=637008628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel3" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1632199349]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel3" unique_id=1960518343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel4" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1805291670]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel4" unique_id=262513897]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel5" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=510254032]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel5" unique_id=1706170142]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel6" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1309980595]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel6" unique_id=946083121]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel7" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=895620675]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel7" unique_id=1750020664]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel8" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1993847626]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel8" unique_id=1975948978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel9" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=2046184366]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel9" unique_id=884172577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel10" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1415947828]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel10" unique_id=1452753752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel11" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1246016745]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel11" unique_id=613718831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel12" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1201621359]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel12" unique_id=1690931818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel13" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=228201419]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel13" unique_id=651444014]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel14" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1519245929]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel14" unique_id=1112545936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel15" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=2030872441]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel15" unique_id=103311401]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel16" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1547036635]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel16" unique_id=1169055535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel17" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=612072993]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel17" unique_id=59251369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel18" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1650727001]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel18" unique_id=1090558198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel19" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1682498622]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel19" unique_id=1550612926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel20" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=259444660]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel20" unique_id=366962678]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel21" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=288131945]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel21" unique_id=1762298748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel22" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1261804356]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel22" unique_id=210086563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel23" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=566249050]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel23" unique_id=1728722903]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel24" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=471516930]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel24" unique_id=194999744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel25" type="Panel" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer" unique_id=1765302236]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dy67c")
+
+[node name="Label" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer/Panel25" unique_id=470353466]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "12"
+label_settings = SubResource("LabelSettings_ff6u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=1508100260]
+layout_mode = 2
+theme_override_constants/separation = 5
+theme_override_styles/separator = SubResource("StyleBoxEmpty_dotpl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer" unique_id=1424470808]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+
+[node name="back" type="Button" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1009400167]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_b7utp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wljb1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v2yb1")
+text = "<"
+
+[node name="roundName" type="Label" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=590507122]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "I: MAXIMUM"
+label_settings = SubResource("LabelSettings_dotpl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="fore" type="Button" parent="SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1041847829]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+text = ">"
 
 [node name="NewRunSeed" type="ColorRect" parent="SeedSelection" unique_id=2076114705]
 visible = false
@@ -1472,9 +2220,9 @@ theme_override_fonts/font = ExtResource("2_lbhrr")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_1kice")
 theme_override_styles/focus = SubResource("StyleBoxFlat_vtaks")
-placeholder_text = "00000000"
+placeholder_text = "0000000"
 alignment = 1
-max_length = 8
+max_length = 7
 emoji_menu_enabled = false
 shortcut_keys_enabled = false
 select_all_on_focus = true
@@ -1509,29 +2257,271 @@ layout_mode = 2
 theme_override_constants/separation = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
 
-[node name="Host" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=364815049]
-custom_minimum_size = Vector2(0, 100)
+[node name="host" type="MarginContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=80595024]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kvuet")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_trtic")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ir15t")
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
-[node name="host" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/Host" unique_id=757372027]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -237.5
-offset_top = -24.0
-offset_right = 237.5
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Panel" type="Panel" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host" unique_id=18303023]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host" unique_id=1647113267]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+
+[node name="Join" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=975046924]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
 text = "HOST"
-label_settings = SubResource("LabelSettings_0tnpc")
+label_settings = SubResource("LabelSettings_1pjqo")
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=639718877]
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="TimedMoves" type="HBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=1533477487]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves" unique_id=911230587]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 1
+text = "timed moves"
+label_settings = SubResource("LabelSettings_ntcvr")
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves" unique_id=1326695276]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2822c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves" unique_id=1424439938]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer" unique_id=337402314]
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer/HBoxContainer" unique_id=1969983321]
+layout_mode = 2
+size_flags_horizontal = 2
+text = "off"
+label_settings = SubResource("LabelSettings_3k6js")
+
+[node name="Label2" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer/HBoxContainer" unique_id=980058674]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "on"
+label_settings = SubResource("LabelSettings_3k6js")
+
+[node name="Label3" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer/HBoxContainer" unique_id=314226922]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "exact"
+label_settings = SubResource("LabelSettings_3k6js")
+
+[node name="HSlider" type="HSlider" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer" unique_id=1414318236]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_ntcvr")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ui0aj")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_e0em5")
+max_value = 2.0
+tick_count = 3
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="HSeparator4" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=189627972]
+layout_mode = 2
+theme_override_constants/separation = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="CustomID" type="HBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=1373317845]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID" unique_id=1658648379]
+layout_mode = 2
+size_flags_vertical = 1
+text = "custom ID"
+label_settings = SubResource("LabelSettings_ntcvr")
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID" unique_id=1642786414]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2822c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID" unique_id=1469714462]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer" unique_id=1769144693]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=1955346891]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=1226982493]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=792933458]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=1808476815]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "3"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=1278299608]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "4"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=719243781]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "5"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=1054101424]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "6"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=300104803]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "7"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=801765423]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "8"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HBoxContainer" unique_id=441260682]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "9"
+label_settings = SubResource("LabelSettings_3k6js")
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer" unique_id=428640793]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/slider = SubResource("StyleBoxFlat_ntcvr")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_ui0aj")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_e0em5")
+max_value = 9.0
+tick_count = 10
+ticks_on_borders = true
+ticks_position = 2
+
+[node name="HSeparator" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer" unique_id=1560478088]
+layout_mode = 2
+theme_override_constants/separation = 16
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ntcvr")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=1887736513]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer" unique_id=1628461581]
+layout_mode = 2
+text = "seed"
+label_settings = SubResource("LabelSettings_ntcvr")
+
+[node name="VSeparator" type="VSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer" unique_id=1518846241]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2822c")
+
+[node name="SeedInputHost" type="LineEdit" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer" unique_id=1744074570]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_placeholder_color = Color(0.54509807, 0.627451, 0.6431373, 1)
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 31
+theme_override_styles/normal = SubResource("StyleBoxFlat_1kice")
+theme_override_styles/focus = SubResource("StyleBoxFlat_vtaks")
+placeholder_text = "random"
+alignment = 1
+max_length = 5
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+select_all_on_focus = true
+virtual_keyboard_type = 2
+caret_blink = true
+
+[node name="Label" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer/SeedInputHost" unique_id=1706972071]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_lbhrr")
+horizontal_alignment = 1
+
+[node name="HSeparator5" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=1821825204]
+layout_mode = 2
+theme_override_constants/separation = 7
+theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
+
+[node name="join" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer" unique_id=157534777]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lbhrr")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_0tnpc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kvpfn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dinhu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_u5sy4")
+text = "start hosting"
+
+[node name="code" type="Label" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host" unique_id=1063235272]
+visible = false
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+text = "12055555"
+label_settings = SubResource("LabelSettings_tmjlo")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HSeparator5" type="HSeparator" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1674700117]
 layout_mode = 2
@@ -1539,7 +2529,7 @@ theme_override_constants/separation = 3
 theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
 
 [node name="BackToMenu" type="Button" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1902268602]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_kvuet")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_trtic")
@@ -1738,260 +2728,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03137255, 0.11372549, 0.14117648, 1)
 
-[node name="Host" type="ColorRect" parent="." unique_id=2135445023]
-z_index = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.029503005, 0.11232388, 0.14093566, 1)
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Host" unique_id=1614800263]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/scroll_hint_vertical_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
-theme_override_colors/scroll_hint_horizontal_color = Color(0.84313726, 0.2901961, 0.28627452, 1)
-follow_focus = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Host/ScrollContainer" unique_id=1248895851]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Host/ScrollContainer/MarginContainer" unique_id=443053886]
-layout_mode = 2
-
-[node name="title" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2076556945]
-layout_mode = 2
-text = "MATEMATICO"
-label_settings = SubResource("LabelSettings_u5sy4")
-horizontal_alignment = 1
-
-[node name="HSeparator3" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2008989881]
-layout_mode = 2
-theme_override_constants/separation = 14
-theme_override_styles/separator = SubResource("StyleBoxEmpty_kvpfn")
-
-[node name="MarginContainer" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1292636820]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="Panel" type="Panel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=351753433]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1549626964]
-layout_mode = 2
-
-[node name="code" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=487344004]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-text = "CODE: 00199999"
-label_settings = SubResource("LabelSettings_1pjqo")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSeparator3" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=978802218]
-layout_mode = 2
-theme_override_constants/separation = 2
-theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
-
-[node name="Panel" type="Panel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=364454072]
-custom_minimum_size = Vector2(0, 200)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qnb83")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel" unique_id=569814455]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="round" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1165554804]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "I"
-label_settings = SubResource("LabelSettings_ff6u5")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="number" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1931960686]
-layout_mode = 2
-text = "13"
-label_settings = SubResource("LabelSettings_sww3w")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="turn" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Panel/HBoxContainer" unique_id=202872926]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "15"
-label_settings = SubResource("LabelSettings_ff6u5")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSeparator4" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1563807475]
-layout_mode = 2
-theme_override_constants/separation = 0
-theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
-
-[node name="next" type="Button" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1940095793]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_lbhrr")
-theme_override_font_sizes/font_size = 26
-theme_override_styles/normal = SubResource("StyleBoxFlat_0tnpc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_kvpfn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_dinhu")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_suyxu")
-theme_override_styles/focus = SubResource("StyleBoxFlat_u5sy4")
-text = "next number"
-
-[node name="HSeparator4" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=598049806]
-layout_mode = 2
-theme_override_constants/separation = 3
-theme_override_styles/separator = SubResource("StyleBoxEmpty_yqjtg")
-
-[node name="Timer" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1923107905]
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="Panel" type="Panel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=1219899279]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
-
-[node name="ProgressBar" type="ProgressBar" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=1679945704]
-custom_minimum_size = Vector2(0, 100)
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_sgl2t")
-theme_override_styles/fill = SubResource("StyleBoxFlat_qouja")
-max_value = 15.0
-step = 1.0
-fill_mode = 1
-show_percentage = false
-
-[node name="Label" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=390970873]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "15"
-label_settings = SubResource("LabelSettings_e0em5")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HostTimer" type="Timer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer" unique_id=557926450]
-
-[node name="Results" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=851973949]
-custom_minimum_size = Vector2(0, 261)
-custom_maximum_size = Vector2(-1, 261)
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="Panel" type="Panel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=2007837301]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_iblnq")
-
-[node name="results" type="RichTextLabel" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=1999727567]
-layout_mode = 2
-size_flags_vertical = 3
-focus_mode = 2
-theme_override_colors/default_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
-theme_override_constants/line_separation = 2
-theme_override_fonts/normal_font = ExtResource("2_lbhrr")
-theme_override_font_sizes/normal_font_size = 34
-bbcode_enabled = true
-fit_content = true
-scroll_following = true
-horizontal_alignment = 1
-selection_enabled = true
-
-[node name="MarginContainer" type="MarginContainer" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results" unique_id=708586033]
-layout_mode = 2
-theme_override_constants/margin_right = 40
-
-[node name="refresh" type="Button" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/MarginContainer" unique_id=944411080]
-layout_mode = 2
-flat = true
-
-[node name="HSeparator6" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=2016769085]
-layout_mode = 2
-theme_override_constants/separation = 3
-theme_override_styles/separator = SubResource("StyleBoxEmpty_kvpfn")
-
-[node name="BackToMenuHost" type="Button" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1779929554]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_kvuet")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_trtic")
-theme_override_styles/hover = SubResource("StyleBoxFlat_ir15t")
-
-[node name="PreviousRuns" type="Label" parent="Host/ScrollContainer/MarginContainer/VBoxContainer/BackToMenuHost" unique_id=480550846]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -237.5
-offset_top = -24.0
-offset_right = 237.5
-offset_bottom = 24.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "END COMPETITION"
-label_settings = SubResource("LabelSettings_suyxu")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="HSeparator" type="HSeparator" parent="Host/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1928139905]
-layout_mode = 2
-theme_override_constants/separation = 70
-theme_override_styles/separator = SubResource("StyleBoxEmpty_puekp")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Host" unique_id=1136326408]
-position = Vector2(944.0001, 3.3537617e-12)
-rotation = 1.5707964
-scale = Vector2(0.22266196, 2136.938)
-texture = SubResource("GradientTexture1D_iblnq")
-
-[node name="Parallax2D" type="Parallax2D" parent="Host" unique_id=703574381]
-repeat_size = Vector2(69, 0)
-autoscroll = Vector2(15, 0)
-repeat_times = 28
-
-[node name="Sprite2D" type="Sprite2D" parent="Host/Parallax2D" unique_id=1748894594]
-modulate = Color(0, 1.1560134, 1.4018731, 1)
-position = Vector2(932, 0)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("5_iywne")
-
-[node name="ReceiverClient" type="Timer" parent="." unique_id=1569218212]
-
 [node name="Disqualifier" type="ColorRect" parent="." unique_id=437760121]
 visible = false
 z_index = 2
@@ -2069,12 +2805,20 @@ label_settings = SubResource("LabelSettings_kvuet")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TimedMovesTimer" type="Timer" parent="." unique_id=1350493378]
+wait_time = 10.0
+one_shot = true
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="button_up" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/OngoingRuns/Run1" to="." method="_on_run_1_button_up"]
 [connection signal="button_up" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/NewRun" to="." method="_on_new_run_button_up"]
 [connection signal="button_up" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button" to="." method="_on_button_button_up"]
 [connection signal="text_changed" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Username/VBoxContainer/UsernameInputField" to="." method="_on_username_input_field_text_changed"]
 [connection signal="button_up" from="SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button2" to="." method="_on_button_competition_button_up"]
+[connection signal="text_submitted" from="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/SearchBySeed" to="." method="_on_search_by_seed_text_submitted"]
+[connection signal="button_up" from="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/reload" to="." method="_on_reload_button_up"]
+[connection signal="text_submitted" from="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/SearchByPlayer" to="." method="_on_search_by_player_text_submitted"]
+[connection signal="text_submitted" from="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer3/SearchByComp" to="." method="_on_search_by_comp_text_submitted"]
 [connection signal="button_up" from="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="pressed" from="SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/random" to="." method="_on_random_pressed"]
 [connection signal="text_changed" from="SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/SeedInputField" to="." method="_on_seed_input_field_text_changed"]
@@ -2082,12 +2826,9 @@ vertical_alignment = 1
 [connection signal="button_up" from="SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="text_changed" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/CompInputField" to="." method="_on_comp_input_field_text_changed"]
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/join" to="." method="_on_join_button_up"]
-[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/Host" to="." method="_on_host_button_up"]
+[connection signal="text_changed" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer/SeedInputHost" to="." method="_on_seed_input_host_text_changed"]
+[connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/join" to="." method="_on_host_button_up"]
 [connection signal="button_up" from="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/BackToMenu" to="." method="_on_back_to_menu_button_up"]
 [connection signal="button_up" from="FinalScore/CenterContainer/VBoxContainer/Button2" to="." method="_on_button_2_button_up"]
-[connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/next" to="." method="_on_next_button_up"]
-[connection signal="timeout" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Timer/HostTimer" to="." method="_on_host_timer_timeout"]
-[connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/Results/MarginContainer/refresh" to="." method="_on_refresh_button_up"]
-[connection signal="button_up" from="Host/ScrollContainer/MarginContainer/VBoxContainer/BackToMenuHost" to="." method="_on_back_to_menu_host_button_up"]
-[connection signal="timeout" from="ReceiverClient" to="." method="_on_client_receiver_timeout"]
 [connection signal="button_up" from="Disqualifier/MarginContainer/quitDisqualify" to="." method="_on_button_2_button_up"]
+[connection signal="timeout" from="TimedMovesTimer" to="." method="_on_timed_moves_timer_timeout"]
