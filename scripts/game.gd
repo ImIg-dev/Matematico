@@ -696,7 +696,9 @@ func show_results() -> void:
 			var entry := $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/entry.duplicate()
 			$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer.add_child(entry)
 			entry.text = player_name+"|"+str(i.get_prop("run_seed", ""))+"|"+str(int(i.score))
+			entry.disabled = 1 #TO BE DELETED!
 			if i.get_prop("boardI", "") == "":
+				entry.disabled = 1
 				continue
 			var write_boardI : Array = str_to_var(i.get_prop("boardI", ""))
 			var write_boardII : Array = str_to_var(i.get_prop("boardII", ""))

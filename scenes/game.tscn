@@ -278,7 +278,7 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2822c"]
-bg_color = Color(0.06666667, 0.1882353, 0.22745098, 1)
+bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -292,7 +292,7 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suyxu"]
-bg_color = Color(0.10980392, 0.2627451, 0.3137255, 1)
+bg_color = Color(0.080320485, 0.2067528, 0.24885869, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -1321,6 +1321,8 @@ size_flags_vertical = 3
 [node name="entry" type="Button" parent="SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=485216588]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
+theme_override_colors/font_disabled_color = Color(0.91764706, 0.91764706, 0.91764706, 1)
 theme_override_fonts/font = ExtResource("2_lbhrr")
 theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxFlat_2822c")
@@ -2329,6 +2331,7 @@ text = "exact"
 label_settings = SubResource("LabelSettings_3k6js")
 
 [node name="HSlider" type="HSlider" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer" unique_id=1414318236]
+modulate = Color(1.137, 0.398, 0.398, 1)
 layout_mode = 2
 size_flags_vertical = 2
 theme_override_styles/slider = SubResource("StyleBoxFlat_ntcvr")
@@ -2439,6 +2442,7 @@ label_settings = SubResource("LabelSettings_3k6js")
 horizontal_alignment = 1
 
 [node name="HSlider" type="HSlider" parent="SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer" unique_id=428640793]
+modulate = Color(0.84313726, 0.2901961, 0.28627452, 1)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/slider = SubResource("StyleBoxFlat_ntcvr")
