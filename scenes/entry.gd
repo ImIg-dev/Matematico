@@ -1,72 +1,26 @@
-extends Button
+extends Panel
 
-var boardI : Array = []
-var boardII : Array = []
-var boardIIIa : Array = []
-var boardIIIb : Array = []
-var pointsI : int = 0
-var pointsII : int = 0
-var pointsIIIa : int = 0
-var pointsIIIb : int = 0
-var points : int = 0
-var timed_moves : int = 0
-var run_seed : int = 0
-var run_comp : int
+signal details_opened(stored_data : Dictionary)
 
-func write(index : String, input : Variant) -> void:
-	match index:
-		"boardI":
-			boardI = input
-		"boardII":
-			boardII = input
-		"boardIIIa":
-			boardIIIa = input
-		"boardIIIb":
-			boardIIIb = input
-		"pointsI":
-			pointsI = input
-		"pointsII":
-			pointsII = input
-		"pointsIIIa":
-			pointsIIIa = input
-		"pointsIIIb":
-			pointsIIIb = input
-		"timed_moves":
-			timed_moves = input
-		"seed":
-			run_seed = input
-		"comp":
-			run_comp = input
-		"points":
-			points = input
-		_:
-			pass
+@export var data : Dictionary = {
+	"boardI" : [],
+	"boardII" : [],
+	"boardIIIa" : [],
+	"boardIIIb" : [],
+	"pointsI" : 0,
+	"pointsII" : 0,
+	"pointsIIIa" : 0,
+	"pointsIIIb" : 0,
+	"points" : 0,
+	"timed_moves" : 0,
+	"time" : 0,
+	"run_seed" : 0,
+	"run_comp_code" : 0,
+	"name" : ""
+}
 
-func read(index : String) -> Variant:
-	match index:
-		"boardI":
-			return boardI
-		"boardII":
-			return boardII
-		"boardIIIa":
-			return boardIIIa
-		"boardIIIb":
-			return boardIIIb
-		"pointsI":
-			return pointsI
-		"pointsII":
-			return pointsII
-		"pointsIIIa":
-			return pointsIIIa
-		"pointsIIIb":
-			return pointsIIIb
-		"timed_moves":
-			return timed_moves
-		"seed":
-			return run_seed
-		"comp":
-			return run_comp
-		"points":
-			return points
-		_:
-			return
+func _on_self_child_entered_tree(_node: Node) -> void:
+	get_child(0).get_child(0).connect("button_up", on_info_up)
+
+func on_info_up() -> void:
+	details_opened.emit(data)

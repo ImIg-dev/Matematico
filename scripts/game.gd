@@ -58,9 +58,17 @@ var turned : bool = false
 var overturned : bool = false
 var timed_moves : int = 0
 var time : int = 10
+var detail_pointsI : int = 0
+var detail_pointsII : int = 0
+var detail_pointsIIIa : int = 0
+var detail_pointsIIIb : int = 0
+var detail_data : Dictionary
+var board_no : int = 0 #USED IN DETAIL SCREEN
 
 ##TODO LIST
-#BETTER LEADERBOARDS (ROUND-SPECIFIC SCORES, BOARDS?)
+#EXACT
+#DAILY
+#MICROMATICO
 
 func _ready() -> void:
 	$Disqualifier.visible = 0
@@ -85,6 +93,18 @@ func _ready() -> void:
 	tween_rect.visible = 0
 	
 func _process(_delta: float) -> void:
+	if $SeedSelection/PreviousRuns/details.visible and detail_pointsI != 0:
+		match board_no:
+			0:
+				$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/pointsRounds.text = "[b]| %s |[/b] %s | %s | %s |" % [detail_pointsI, -2*detail_pointsII, detail_pointsIIIa, -2*detail_pointsIIIb]
+			1:
+				$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/pointsRounds.text = "| %s [b]| %s |[/b] %s | %s |" % [detail_pointsI, -2*detail_pointsII, detail_pointsIIIa, -2*detail_pointsIIIb]
+			2:
+				$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/pointsRounds.text = "| %s | %s [b]| %s |[/b] %s |" % [detail_pointsI, -2*detail_pointsII, detail_pointsIIIa, -2*detail_pointsIIIb]
+			3:
+				$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/pointsRounds.text = "| %s | %s | %s [b]| %s |[/b]" % [detail_pointsI, -2*detail_pointsII, detail_pointsIIIa, -2*detail_pointsIIIb]
+			_:
+				$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/pointsRounds.text = "| %s | %s | %s | %s |" % [detail_pointsI, -2*detail_pointsII, detail_pointsIIIa, -2*detail_pointsIIIb]
 	if Saves.ongoing_runs != [] and seed_selection.visible:
 		var rounds_greek_temporary : String = "I"
 		match Saves.ongoing_runs[11]:
@@ -360,14 +380,14 @@ func round_over() -> void:
 		boardI = board.duplicate(true)
 		waiting = 1
 		if not competition:
-			Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb]
+			Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb, timed_moves, time]
 	elif round_no == 2:
 		points -= 2*board_points
 		pointsII = board_points
 		boardII = board.duplicate(true)
 		waiting = 1
 		if not competition:
-			Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb]
+			Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb, timed_moves, time]
 	else:
 		points += board_points
 		pointsIIIa = board_points
@@ -408,7 +428,7 @@ func round_over() -> void:
 func new_round() -> void:
 	waiting = 0
 	if not competition:
-		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb]
+		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb, timed_moves, time]
 	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUART)
 	tween.tween_property(tween_rect, "color:a", 1, 1)
@@ -477,6 +497,7 @@ func _on_button_2_button_up() -> void:
 	get_tree().reload_current_scene()
 
 func _on_button_button_up() -> void:
+	$SeedSelection/PreviousRuns/details.visible = 0
 	$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/Button.disabled = 1
 	$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/reload.disabled = 1
 	if Saves.username == "":
@@ -529,6 +550,8 @@ func _on_run_1_button_up() -> void:
 	boardII = Saves.ongoing_runs[15]
 	boardIIIa = Saves.ongoing_runs[16]
 	boardIIIb = Saves.ongoing_runs[17]
+	timed_moves = Saves.ongoing_runs[18]
+	time = Saves.ongoing_runs[19]
 	tween_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tween_rect.color.a = 1
 	for cell in board_grid.get_children():
@@ -570,7 +593,7 @@ func cell_pressed(board_position : int) -> void:
 		count_points_second()
 		second_board_opened = 0
 	if not competition:
-		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb]
+		Saves.ongoing_runs = [custom_seed, board, second_board, pointsI, pointsII, pointsIIIa, pointsIIIb, points, board_points, second_board_points, turn, round_no, second_board_opened, waiting, boardI, boardII, boardIIIa, boardIIIb, timed_moves, time]
 	Saves.save_data()
 	if timed_moves == 1:
 		$TimedMovesTimer.start(time)
@@ -683,6 +706,7 @@ func show_results() -> void:
 	$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/entry.visible = 1
 	for i in range(1, $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer.get_child_count(), 1):
 		$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer.get_child(i).queue_free()
+	var pos := 0
 	for i in leaderboard.entries:
 		var approved : bool = true
 		if search_by_seed.text != "" and i.get_prop("run_seed", "") != search_by_seed.text:
@@ -692,33 +716,36 @@ func show_results() -> void:
 		if search_by_comp.text != "" and i.get_prop("run_comp_code", "") != search_by_comp.text:
 			approved = false
 		if approved:
+			pos += 1
 			var player_name = i.player_alias.display_name if i.player_alias.service == "username" else "Unknown"
 			var entry := $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/entry.duplicate()
 			$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer.add_child(entry)
-			entry.text = player_name+"|"+str(i.get_prop("run_seed", ""))+"|"+str(int(i.score))
-			entry.disabled = 1 #TO BE DELETED!
+			entry.get_child(0).get_child(2).text = player_name+" | "+str(int(i.score))
+			entry.get_child(0).get_child(0).get_child(0).text = str(pos)
 			if i.get_prop("boardI", "") == "":
-				entry.disabled = 1
+				entry.get_child(0).get_child(0).disabled = 1
 				continue
+			entry.connect("details_opened", _on_details_opened)
 			var write_boardI : Array = str_to_var(i.get_prop("boardI", ""))
 			var write_boardII : Array = str_to_var(i.get_prop("boardII", ""))
 			var write_boardIIIa : Array = str_to_var(i.get_prop("boardIIIa", ""))
 			var write_boardIIIb : Array = str_to_var(i.get_prop("boardIIIb", ""))
-			entry.write("boardI", write_boardI)
-			entry.write("boardII", write_boardII)
-			entry.write("boardIIIa", write_boardIIIa)
-			entry.write("boardIIIb", write_boardIIIb)
-			entry.write("pointsI", int(i.get_prop("pointsI", "")))
-			entry.write("pointsII", int(i.get_prop("pointsII", "")))
-			entry.write("pointsIIIa", int(i.get_prop("pointsIIIa", "")))
-			entry.write("pointsIIIb", int(i.get_prop("pointsIIIb", "")))
-			entry.write("timed_moves", int(i.get_prop("timed_moves", "")))
-			entry.write("run_seed", int(i.get_prop("run_seed", "")))
-			entry.write("run_comp", int(i.get_prop("run_comp_code", "")))
-			entry.write("points", int(i.score))
+			entry.data["boardI"] = write_boardI
+			entry.data["boardII"] = write_boardII
+			entry.data["boardIIIa"] = write_boardIIIa
+			entry.data["boardIIIb"] = write_boardIIIb
+			entry.data["pointsI"] = int(i.get_prop("pointsI", ""))
+			entry.data["pointsII"] = int(i.get_prop("pointsII", ""))
+			entry.data["pointsIIIa"] = int(i.get_prop("pointsIIIa", ""))
+			entry.data["pointsIIIb"] = int(i.get_prop("pointsIIIb", ""))
+			entry.data["points"] = int(i.score)
+			entry.data["timed_moves"] = int(i.get_prop("timed_moves", ""))
+			entry.data["time"] = int(i.get_prop("time", ""))
+			entry.data["run_seed"] = int(i.get_prop("run_seed", ""))
+			entry.data["run_comp_code"] = int(i.get_prop("run_comp_code", ""))
+			entry.data["name"] = i.get_prop("name", "")
 			
 	$SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/entry.visible = 0
-	if $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer.get_child_count() <= 1: $SeedSelection/PreviousRuns/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/entry.visible = 1
 
 func _on_timed_moves_timer_timeout() -> void:
 	if timed_moves == 1 or (timed_moves == 2 and input_number != "X"):
@@ -771,3 +798,77 @@ func _on_seed_input_host_text_changed(new_text: String) -> void:
 	else:
 		host_old_text = new_text
 		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/HBoxContainer/SeedInputHost/Label.text = ""
+
+func _on_details_opened(received_data : Dictionary) -> void:
+	detail_data = received_data
+	var run_name : String = "Unknown"
+	if detail_data["name"] != "":
+		run_name = detail_data["name"]
+	$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer2/name.text = "NAME: %s" % run_name
+	var is_timed : String = "off"
+	match detail_data["timed_moves"]:
+		1:
+			is_timed = "on"
+		2:
+			is_timed = "exact"
+		_:
+			pass
+	$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/seed.text = "SEED: %s, COMP: %s\nTIMED: %s" % [detail_data["run_seed"], detail_data["run_comp_code"], is_timed]
+	if not detail_data["timed_moves"] == 0: $SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/seed.text += ", TIME: %s sec" % detail_data["time"]
+	$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/points.text = str(detail_data["points"])
+	detail_pointsI = detail_data["pointsI"]; detail_pointsII = detail_data["pointsII"]; detail_pointsIIIa = detail_data["pointsIIIa"]; detail_pointsIIIb = detail_data["pointsIIIb"]
+	board_no = 0
+	detail_load_board()
+	$SeedSelection/PreviousRuns/details.visible = 1
+	$SeedSelection/PreviousRuns/details.offset_transform_position_ratio.y = 1.0
+	var tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_property($SeedSelection/PreviousRuns/details, "offset_transform_position_ratio:y", 0.0, 0.2)
+
+
+func detail_load_board() -> void:
+	if board_no > 3: board_no = 0
+	if board_no < 0: board_no = 3
+	var i := 0
+	match board_no:
+		0:
+			$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer/roundName.text = "I: MAXIMUM"
+		1:
+			$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer/roundName.text = "II: MINIMUM"
+		2:
+			$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer/roundName.text = "IIIa: MAXIMUM"
+		3:
+			$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer/roundName.text = "IIIb: MINIMUM"
+		_:
+			$SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/HBoxContainer/roundName.text = "---"
+	for cell in $SeedSelection/PreviousRuns/details/Panel/MarginContainer/VBoxContainer/GridContainer.get_children():
+		cell.get_child(0).text = ""
+		match board_no:
+			0:
+				cell.get_child(0).text = str(detail_data["boardI"][i])
+			1:
+				cell.get_child(0).text = str(detail_data["boardII"][i])
+			2:
+				cell.get_child(0).text = str(detail_data["boardIIIa"][i])
+			3:
+				cell.get_child(0).text = str(detail_data["boardIIIb"][i])
+			_:
+				pass
+		i += 1
+
+func _on_details_off_button_up() -> void:
+	var tween = create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+	tween.tween_property($SeedSelection/PreviousRuns/details, "offset_transform_position_ratio:y", 1.0, 0.2)
+	await tween.finished
+	$SeedSelection/PreviousRuns/details.offset_transform_position_ratio.y = 0.0
+	$SeedSelection/PreviousRuns/details.visible = 0
+	detail_data = {}
+	board_no = 0
+	detail_pointsI = 0; detail_pointsII = 0; detail_pointsIIIa = 0; detail_pointsIIIb =  0
+
+func _on_back_button_up() -> void:
+	board_no -= 1
+	detail_load_board()
+
+func _on_fore_button_up() -> void:
+	board_no += 1
+	detail_load_board()
