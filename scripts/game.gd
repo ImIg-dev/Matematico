@@ -397,7 +397,7 @@ func round_over() -> void:
 			personal_best.text = "This is your personal best on this seed!"
 		Saves.ongoing_runs = []
 		Saves.save_data()
-		Talo.leaderboards.add_entry("main", points, {run_seed = custom_seed, run_comp_code = str(comp_code), technical = false, name = Saves.username, timed_moves = timed_moves, pointsI = pointsI, pointsII = pointsII, pointsIIIa = pointsIIIa, pointsIIIb = pointsIIIb, boardI = boardI, boardII = boardII, boardIIIa = boardIIIa, boardIIIb = boardIIIb})
+		Talo.leaderboards.add_entry("main", points, {run_seed = custom_seed, run_comp_code = str(comp_code), technical = false, name = Saves.username, timed_moves = timed_moves, pointsI = pointsI, pointsII = pointsII, pointsIIIa = pointsIIIa, pointsIIIb = pointsIIIb, boardI = boardI, boardII = boardII, boardIIIa = boardIIIa, boardIIIb = boardIIIb, time = time})
 	$MarginContainer/VBoxContainer/HUD/HBoxContainer/CurrentNumber.text = str(points)
 	if round_no == 2:
 		$MarginContainer/VBoxContainer/HUD/HBoxContainer/Points.text = str(-2*board_points)
