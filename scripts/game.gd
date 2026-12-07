@@ -34,6 +34,7 @@ var old_text := ""
 var comp_old_text := ""
 var results_old_text := ""
 var host_old_text := ""
+var time_old_text := ""
 var pointsI : int = 0
 var pointsII : int = 0
 var pointsIIIa : int = 0
@@ -93,6 +94,16 @@ func _ready() -> void:
 	tween_rect.visible = 0
 	
 func _process(_delta: float) -> void:
+	if $SeedSelection/NewRunSeed.visible:
+		if $SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/VBoxContainer/HSlider.value != 0:
+			$SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time.visible = 1
+		else:
+			$SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time.visible = 0
+	if $SeedSelection/Competition.visible:
+		if $SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer/HSlider.value != 0:
+			$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time.visible = 1
+		else:
+			$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time.visible = 0
 	if $SeedSelection/PreviousRuns/details.visible and detail_pointsI != 0:
 		match board_no:
 			0:
@@ -447,6 +458,15 @@ func new_round() -> void:
 	tween_rect.visible = 0
 
 func _on_submit_pressed() -> void:
+	match $SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/VBoxContainer/HSlider.value:
+		0:
+			timed_moves = 0
+		1:
+			timed_moves = 1
+		2:
+			timed_moves = 2
+		_:
+			timed_moves = 0
 	tried = false
 	$SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/SeedInputField/Label.text = ""
 	$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/NewRun/warning.visible = 0
@@ -457,6 +477,16 @@ func _on_submit_pressed() -> void:
 	await tween.finished
 	seed_selection.visible = 0
 	generate_numbers()
+	time = int($SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text)
+	if timed_moves != 0:
+		if $SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text != "":
+			time = int($SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text)
+		else:
+			time = 10
+	if timed_moves != 0:
+		$TimedMovesTimer.start(time)
+	if timed_moves == 2:
+		input_number = str(number_sequence[turn-2])
 	tween_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tween_rect.color.a = 1
 	var tween_2 = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
@@ -474,6 +504,15 @@ func _on_seed_input_field_text_changed(new_text: String) -> void:
 
 func _on_random_pressed() -> void:
 	tried = false
+	match $SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/VBoxContainer/HSlider.value:
+		0.0:
+			timed_moves = 0
+		1.0:
+			timed_moves = 1
+		2.0:
+			timed_moves = 2
+		_:
+			timed_moves = 0
 	$SeedSelection/ScrollContainer/MarginContainer/VBoxContainer/NewRun/warning.visible = 0
 	custom_seed = randi_range(0, 99999)
 	tween_rect.color.a = 0; tween_rect.visible = 1; tween_rect.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -482,6 +521,16 @@ func _on_random_pressed() -> void:
 	await tween.finished
 	seed_selection.visible = 0
 	generate_numbers()
+	time = int($SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text)
+	if timed_moves != 0:
+		if $SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text != "":
+			time = int($SeedSelection/NewRunSeed/ScrollContainer/MarginContainer/VBoxContainer/TimedMoves/VBoxContainer/Time/timeInput.text)
+		else:
+			time = 10
+	if timed_moves != 0:
+		$TimedMovesTimer.start(time)
+	if timed_moves == 2:
+		input_number = str(number_sequence[turn-2])
 	tween_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tween_rect.color.a = 1
 	var tween_2 = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
@@ -634,6 +683,10 @@ func _on_join_button_up() -> void:
 			elif joinable:
 				custom_seed = int(score.get_prop("seed", ""))
 				comp_code = str(score.get_prop("competition", ""))
+				if score.get_prop("time", ""):
+					time = int(score.get_prop("time", ""))
+				else:
+					time = 10
 				host = score.player_alias.id
 			break
 	if not exists:
@@ -672,7 +725,13 @@ func _on_host_button_up() -> void:
 	var custom_id : int = $SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/CustomID/VBoxContainer/HSlider.value
 	var timed_state : int = $SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/TimedMoves/VBoxContainer/HSlider.value
 	host_code = str(custom_id)+str(timed_state)+host_code
-	await Talo.leaderboards.add_entry("competition", 0, {seed = custom_seed, competition = host_code})
+	if timed_state != 0:
+		if $SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time/timeInput.text != "":
+			time = int($SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time/timeInput.text)
+		else:
+			time = 10
+	
+	await Talo.leaderboards.add_entry("competition", 0, {seed = custom_seed, competition = host_code, time = time})
 	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer.visible = 0
 	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/code.visible = 1
 	$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/code.text = host_code
@@ -872,3 +931,11 @@ func _on_back_button_up() -> void:
 func _on_fore_button_up() -> void:
 	board_no += 1
 	detail_load_board()
+
+func _on_time_input_text_changed(new_text: String) -> void:
+	if not new_text.is_valid_int() and not new_text == "":
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time/timeInput.text = time_old_text
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time/timeInput/Label.text = "TIME CONSISTS OF NUMBERS!"
+	else:
+		time_old_text = new_text
+		$SeedSelection/Competition/ScrollContainer/MarginContainer/VBoxContainer/host/VBoxContainer/Time/timeInput/Label.text = ""
