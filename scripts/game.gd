@@ -743,6 +743,9 @@ func _on_refresh_button_up() -> void:
 	refresh_leaderboard()
 	
 func disqualify() -> void:
+	if not competition:
+		Saves.ongoing_runs = []
+		Saves.save_data()
 	$Disqualifier.visible = 1
 
 
